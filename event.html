@@ -1,0 +1,31 @@
+<html>
+<head>
+</head>
+<body>>
+	<form name="myform" method="post" onsubmit="return validateform(); return false;">
+    <input type="number" name="contact" id="number">
+    <p id="msg"></p>
+    <input type="submit" value="Submit">
+</form>
+</body>
+<script>
+	function validateform() {
+    let contact = document.getElementById('number').value;
+    let msg = document.getElementById('msg');
+
+    if (contact.length > 10) {
+        msg.innerHTML = "Invalid number";
+        msg.style.color = "red";
+        return false;
+
+    } else {
+        msg.innerHTML = "Valid number";
+        msg.style.color = "green";
+        alert("Form submitted successfully");
+        return true;
+        
+    }
+}	
+</script>
+
+</html>

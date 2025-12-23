@@ -23,7 +23,7 @@ if ($uploadOk == 0) {
     }
 
     include('connection.php');
-    $sql = "INSERT INTO student (name,address,phone,class_id,image) VALUES('$name','$address','$phone','$class','$tmp_name')";
+    $sql = "INSERT INTO student (name,address,phone,class_id) VALUES('$name','$address','$phone','$class')";
     $result = mysqli_query($conn,$sql);
     if($result > 0) {
         
@@ -33,5 +33,3 @@ if ($uploadOk == 0) {
     }
 
 ?>
-
-C:\xampp\htdocs\crud_html\uploads\PBS_1703.jpg

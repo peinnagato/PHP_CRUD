@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cookies</title>
+</head>
+<body>
+	<h1>Cookies</h1>
+<script>
+	// let date = new Date();
+	// date.setTime(date.getTime() + (24 * 60 * 60 * 1000)); // 1 day in milliseconds
+	// let expires = "expires=" + date.toUTCString();
+	// document.cookie = "name2=Raaz Theeng";
+	// document.cookie="name2=Rina Maharjan";
+	// document.cookie="name=RAJtamang889;"+expires;
+	// let x = document.cookie;
+	// alert(x);
+	// console.log(document.cookie);
+
+	function setCookie(name, value, days) {
+    let date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    let expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+}
+
+setCookie("token", "123456", 1); // expires in 1 day
+
+	if (document.cookie.includes("name2=")) {
+    	alert("Cookie is set");
+	} else {
+	    alert("Cookie is NOT set");
+	}
+
+</script>
+</body>
+</html>

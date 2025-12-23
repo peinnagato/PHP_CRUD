@@ -1,0 +1,23 @@
+<<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript" src="java.js"></script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<body>
+
+
+<script>
+	// var pattern = /[a-z][0-9]/ig;
+	// var pattern = new RegExp('[A-Z][a-z][0-9]','i');
+	// var pattern = new RegExp('^\d{10}$');
+	// var pattern = /^\d{10}$/i; // number must be 10 digit
+	let pattern = /^(?=.*[a-z])(?=.*[A-Z]).{8,}$/; //at least one upper and once lower character
+	var string = "RAJtamang889";
+	console.log(pattern.test(string));
+</script>
+</body>
+
+</html>

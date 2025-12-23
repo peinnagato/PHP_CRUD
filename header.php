@@ -6,6 +6,8 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>CRUD</title>
   <link rel="stylesheet" href="css/style.css">
+
+
 </head>
 <body>
     <div id="wrapper">
@@ -15,7 +17,7 @@
         <div id="menu">
             <ul>
                 <li>
-                    <a href="index.php">Home</a>
+                    <a href="index.php" class="home">Home</a>
                 </li>
                 <li>
                     <a href="add.php">Add</a>
@@ -28,3 +30,4 @@
                 </li>
             </ul>
         </div>
+

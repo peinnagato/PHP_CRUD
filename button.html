@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Counter: <span id="count">0</span></h1>
+    <button id="btn">Increase</button>
+    <button style="background-color: green;" onclick="showText()">Show</button>
+    <button style="background-color: white;" onclick="hideText()">Hide</button>
+
+    <!-- p is hidden by default -->
+     <!-- <img src="uploads/abc.jpg" height="300px" width="300px" style="display: none;" id=""> -->
+    <p id="text" style="display: none;">This is the show and hide example</p>
+
+    <script>
+        function showText() {
+            document.querySelector("#text").style.display = "block";
+        }
+
+        function hideText() {
+            document.querySelector("#text").style.display = "none";
+        }
+
+        //Counter Program
+        let count = 0; // initial value
+
+        const countDisplay = document.getElementById("count");
+        const btn = document.getElementById("btn");
+
+        btn.addEventListener("click", () => {
+        count++;                 // increase value
+        countDisplay.textContent = cou
+        nt;   // update UI
+        });
+    </script>
+
+</body>
+</html>

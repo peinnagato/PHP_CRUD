@@ -3,43 +3,41 @@ include 'header.php';
 
 ?>
 <div id="main-content">
-    <h2>All Records</h2>
-    <table cellpadding="7px">
+    <h2 id="header2">All Records</h2>
+    <button onclick="fetchDatas()">Update</button>
+    <table cellpadding="7px" id ="table">
         <thead>
         <th>Id</th>
         <th>Name</th>
         <th>Address</th>
         <th>Class</th>
         <th>Phone</th>
-        <th>Image</th>
+        <!-- <th>Image</th> -->
         <th>Action</th>
         </thead>
-        <tbody>
-            <?php
-            include 'connection.php';
+        <tbody id="tableData">
+            <script>
+                function fetchDatas() {
+                var xhr = new XMLHttpRequest();
+                xhr.open("GET", "fetch_student.php", true);
+                xhr.onload = function () {
+                if (this.status == 200) {
+                document.getElementById("tableData").innerHTML = this.responseText;
+            }
+        };
 
-            $sql= "SELECT * FROM student JOIN class ON student.class_id=class.id ORDER BY class_id DESC";
-            $result = mysqli_query($conn,$sql);
-            while ($data = mysqli_fetch_assoc($result)) {
-             
-            ?>
-            <tr>
-                <td><?php echo $data['id']; ?></td>
-                <td><?php echo $data['name']; ?></td>
-                <td><?php echo $data['address']; ?></td>
-                <td><?php echo $data['classname']; ?></td>
-                <td><?php echo $data['phone']; ?></td>
-                <td><img src="uploads/<?php echo $data['image']; ?>" height="100px" width="200px"></td>
-                <td>
-                    <a href='edit.php?id=<?php echo $data['id']; ?>'>Edit</a>
-                    <a href='delete-inline.php?id=<?php echo $data['id']; ?>'>Delete</a>
-                </td>
-            </tr>
-        <?php } ?>
-           
+        xhr.send();
+    }
+
+    window.onload = function () {
+        fetchDatas();
+    };
+
+                </script>
         </tbody>
     </table>
 </div>
 </div>
+<script type="text/javascript" src="dom.js"></script>
 </body>
 </html>
